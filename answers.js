@@ -30,9 +30,9 @@ prompts:['How did the agent work?','What was the impact?','How were failures han
 {title:'dsaMixer',match:/dsa\s*mixer|dsa planner|daily planner|spaced repetition/,
 intro:'dsaMixer is a local interview practice planner. It builds a daily board from 507 coding questions and balances difficulty, topics, upcoming contests and reviews. A learner can include classes and homework alongside coding practice.',
 architecture:'A Python application builds the board locally from a configurable question list and study schedule. The core planner needs no account or API key. Optional integrations can bring in LeetCode activity.',
-deep:'At the end of the day, the learner logs completed work. The next plan accounts for unfinished problems, spaced repetition reviews, class time and contests. A weekly view and statistics help track progress.',
+deep:'At the end of the day, the learner logs completed work. The next plan includes unfinished problems, classes and contests. Reviews are scheduled after 3, 7, 21 and 45 days, or sooner when hints were needed. A weekly view and statistics help track progress.',
 ops:'The project supports macOS and Linux with Python 3.10 or newer, plus Windows through WSL. Users can configure study budgets, time estimates and contests in Settings.',
-stack:'Python 3.10+, local configuration and optional LeetCode integration.',
+stack:'Python 3.10+, SQLite, local configuration and optional LeetCode integration.',
 prompts:['How does planning work?','How do I run it?','View code','Show all projects']}
 ]
 const overview=['Show all projects','Work experience','Technical skills','Education and certifications','Contact Pratham']
@@ -78,7 +78,7 @@ function answer(input,context){
  const show=(body,choices=t.prompts)=>result(t.title,body,choices,links,id)
  const parts=[]
  if(/architecture|structured|how.*(work|built|build|implement|design)|agents|technical|backend|system design|workflow|what did he build/.test(q))parts.push(t.architecture)
- if(/retriev|rag\b|pgvector|fusion|search|chunk|preview|stream|\bsse\b|planning|impact|jira|metrics|results|how much|performance/.test(q))parts.push(t.deep)
+ if(/spaced repetition|review schedule|retriev|rag\b|pgvector|fusion|search|chunk|preview|stream|\bsse\b|planning|impact|jira|metrics|results|how much|performance/.test(q))parts.push(t.deep)
  if(/recover|failure|retry|retries|safety|permission|auth|security|approval|guardrails|run it|deployment|stripe|billing|escalat|risk|challenge/.test(q))parts.push(t.ops)
  if(/stack|technolog|language|framework|tools|database|what.*use\b/.test(q))parts.push(t.stack)
  if(/more|detail|deep dive|everything|elaborate|go deeper|explain fully/.test(q))return show([t.intro,t.architecture,t.deep,t.ops].join('\n\n'),['What was the stack?','Show all projects'])

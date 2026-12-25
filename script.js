@@ -5,21 +5,28 @@ const projects=[
  'I built Interview Ops to turn a job description and a candidate’s own experience into a mock interview. Five agents research the role, gather evidence, build a study plan, ask follow-up questions and score the answers.',
  'The coach combines keyword and vector search across uploaded documents. It saves progress in PostgreSQL so an interrupted session can resume, and asks for approval before taking action in Gmail or Calendar. It won first place among 20 entries in Coding Shuttle’s individual AI hackathon.',
  [['Watch demo','https://youtu.be/yt53SMUCrh8'],['View code',gh+'/InterviewOps']]],
- ['Code Generation','AI development platform','Java · Spring Boot · Spring AI · Kubernetes · Redis',
+ ['AppForge','AI development platform','Java · Spring Boot · Spring AI · Kubernetes · Redis',
  'I built a platform that turns a plain-language prompt into a React app. As the model writes code, the browser receives each update through server-sent events.',
  'Kubernetes runs a separate build environment for each preview. I used Redis to track token quotas and added role-based access controls for teams sharing the platform.',
  [['Watch demo','https://youtu.be/LnKxBGL87gA'],['View code',gh+'/AI-Code-Generation-SAAS']]],
  ['Care Scheduling','Healthcare · Client work','Python · FastAPI · PostgreSQL',
  'I built backend services that helped a healthcare team move scheduling off paper. Around 500 people used the platform.',
  'I designed the database schema and REST APIs that connected scheduling decisions to operational records, reducing the amount of information staff had to enter by hand.',
- [['Get in touch','mailto:'+email]]]
+ [['Get in touch','mailto:'+email]]],
+ ['dsaMixer','Coding practice planner','Python · SQLite · Spaced repetition',
+ 'I built dsaMixer to help me decide which problem to solve next, especially after missing a day of practice.',
+ 'The planner draws from 507 problems across 13 topics. It mixes new questions with reviews, contests and coursework on a local Kanban board. When I log the day, unfinished cards roll forward. Solved problems return after 3, 7, 21 and 45 days, or sooner if I needed hints.',
+ [['View code',gh+'/dsaMixer'],['Feature guide',gh+'/dsaMixer/blob/main/docs/showcase.md']]]
 ]
 const icon=['<svg viewBox="0 0 56 50">'+[8,22,36,20,44,30,15,6].map((h,i)=>'<path d="M'+(3+i*7)+' '+(25-h/2)+'v'+h+'"/>').join('')+'</svg>','<svg viewBox="0 0 60 50"><path d="M17 11 3 25l14 14M43 11l14 14-14 14M36 4 24 46"/></svg>','<svg viewBox="0 0 52 52"><path style="stroke-width:11" d="M26 7v38M7 26h38"/></svg>']
 $('#star').innerHTML=Array.from({length:7},(_,i)=>'<path transform="rotate('+i*180/7+' 20 20)" d="M20 0V40"/>').join('')
 let target=0,pos=0,frame,drag,ignore=false
-const mod=n=>(n%3+3)%3, reduced=matchMedia('(prefers-reduced-motion:reduce)')
-const cards=Array.from({length:6},(_,i)=>{
- const b=document.createElement('button'),j=i%3
+icon.push('<svg viewBox="0 0 56 50"><path d="M28 9v15M9 37V24h38v13"/><circle cx="28" cy="7" r="5"/><circle cx="9" cy="42" r="5"/><circle cx="47" cy="42" r="5"/></svg>')
+const total=projects.length, copies=total*2
+$('#total').textContent=String(total).padStart(2,'0')
+const mod=n=>(n%total+total)%total, reduced=matchMedia('(prefers-reduced-motion:reduce)')
+const cards=Array.from({length:copies},(_,i)=>{
+ const b=document.createElement('button'),j=mod(i)
  b.className='card p'+j
  b.innerHTML='<img alt="" draggable="false" src="'+j+'.webp"><span class="brand">'+icon[j]+projects[j][0]+'</span><span class="view">View project ↗</span>'
  b.onclick=()=>{if(ignore)return;let n=+b.dataset.n;n===target?detail(mod(n)):go(n)}
@@ -28,7 +35,7 @@ const cards=Array.from({length:6},(_,i)=>{
 function paint(){
  const w=cards[0].offsetWidth,step=w+parseFloat(getComputedStyle(document.body).getPropertyValue('--gap'))*innerWidth/100
  cards.forEach((b,i)=>{
-  const n=i+6*Math.round((pos-i)/6),d=n-pos,k=Math.min(1,Math.abs(d)),side=Math.sign(d)
+  const n=i+copies*Math.round((pos-i)/copies),d=n-pos,k=Math.min(1,Math.abs(d)),side=Math.sign(d)
   b.dataset.n=n
   b.style.transform='translateX('+(step*d)+'px)'
   b.classList.toggle('active',target===n)
@@ -96,12 +103,13 @@ function openPanel(label,title,html){
 }
 function detail(i){
  let [title,type,stack,intro,more,actions]=projects[i]
- openPanel('0'+(i+1)+' / 03 — '+type,title,'<p>'+intro+'</p><p>'+more+'</p><p class="meta">'+stack+'</p>'+links(actions))
- attachChat(i)
+ openPanel('0'+(i+1)+' / '+String(total).padStart(2,'0')+' — '+type,title,'<p>'+intro+'</p><p>'+more+'</p><p class="meta">'+stack+'</p>'+links(actions))
+ if(title==='dsaMixer') article.insertAdjacentHTML('beforeend','<figure><img loading="lazy" src="dsamixer-stats.png" alt="dsaMixer statistics with a practice heatmap and breakdown by difficulty"><figcaption>Practice history and review progress in dsaMixer</figcaption></figure>')
+ attachChat(topics.findIndex(t=>t.title===title))
 }
 $('#close').onclick=()=>modal.close()
 $('#about').onclick=()=>openPanel('About','Pratham Jain','<p>I’m a backend and AI engineer based in Gurugram, India. I build APIs in Python and Java and design AI workflows that know when to ask a person for help.</p><p>At Bounteous x Accolite, I worked with Salesloft’s support team to automate ticket investigations. Our tooling cut the team’s workload by about half.</p><p class="meta">Senior Software Engineer · Bounteous x Accolite<br>B.Tech. in Computer Science and Engineering · Manipal University Jaipur</p>'+links([['Email me','mailto:'+email],['GitHub',gh],['LinkedIn','https://www.linkedin.com/in/pratham-jain-748227146/']]).replace('</div>','<a href="Pratham_Jain_Resume.pdf" download>Download résumé (PDF)</a></div>'))
 $('#index').onclick=()=>{
  openPanel('Index','Selected work',projects.map(([title],i)=>'<button class="row"><img alt="" src="'+i+'.webp">'+title+'<span>↗</span></button>').join(''))
- document.querySelectorAll('.row').forEach((r,i)=>r.onclick=()=>{go(target+((i-mod(target)+4)%3-1));detail(i)})
+ document.querySelectorAll('.row').forEach((r,i)=>r.onclick=()=>{go(i+total*Math.round((target-i)/total));detail(i)})
 }

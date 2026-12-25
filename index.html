@@ -6,14 +6,16 @@
 <meta name="description" content="Selected projects by Pratham Jain, a backend and AI engineer working with Python, Java and LangGraph in Gurugram, India.">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="chat.css">
+<canvas id="matrix" aria-hidden="true"></canvas>
 <header><div class="identity"><svg viewBox="0 0 40 40" aria-hidden="true" id="star"></svg><div><h1>Pratham Jain</h1>Backend &amp; AI Engineer</div></div><div class="actions"><a href="Pratham_Jain_Resume.pdf" target="_blank" rel="noopener" aria-label="View résumé (PDF)">Résumé</a><button id="about">About <span class="plus"></span></button></div></header>
 <main aria-label="Selected work">
 <div id="track"></div>
 <nav aria-label="Project navigation"><button id="prev" aria-label="Previous project"><svg viewBox="0 0 32 24"><path d="M31 12H2M12 2 2 12l10 10"/></svg></button><button id="current" aria-live="polite"></button><button id="next" aria-label="Next project"><svg viewBox="0 0 32 24"><path d="M1 12h29M20 2l10 10-10 10"/></svg></button></nav>
 </main>
-<footer><div class="count"><span id="number">01</span><i></i>03</div><button id="index"><svg viewBox="0 0 16 16"><path d="M0 0h7v7H0zm9 0h7v7H9zM0 9h7v7H0zm9 0h7v7H9z"/></svg>Index</button></footer>
+<footer><div class="count"><span id="number">01</span><i></i><span id="total"></span><button id="motion" aria-label="Pause background animation"><svg viewBox="0 0 20 20"><path d="M6 4v12M14 4v12"/></svg></button></div><button id="index"><svg viewBox="0 0 16 16"><path d="M0 0h7v7H0zm9 0h7v7H9zM0 9h7v7H0zm9 0h7v7H9z"/></svg>Index</button></footer>
 <dialog aria-labelledby="heading"><div class="bar"><span id="label"></span><button id="close">Close <span class="plus"></span></button></div><article></article></dialog>
 <script src="script.js"></script>
 <script src="answers.js"></script>
 <script src="chat.js"></script>
+<script src="matrix.js"></script>
 </html>
