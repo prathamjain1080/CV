@@ -1,3 +1,8 @@
+// Distinguish touch and mouse focus from keyboard navigation, including dialog focus restoration.
+document.addEventListener('pointerdown',()=>document.documentElement.classList.add('pointer-input'),true)
+document.addEventListener('keydown',e=>{
+ if(!e.ctrlKey&&!e.metaKey&&!e.altKey)document.documentElement.classList.remove('pointer-input')
+},true)
 const $=s=>document.querySelector(s), track=$('#track'),modal=$('dialog'), article=$('article')
 const gh='https://github.com/prathamjain1080',email='prathamjain0016@gmail.com'
 const projects=[
