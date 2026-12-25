@@ -89,6 +89,8 @@
     frame=requestAnimationFrame(tick)
   }
   function sync(){
+    document.body.classList.toggle("still",!playing)
+    if(!playing)lookAhead()
     cancelAnimationFrame(frame)
     control.setAttribute('aria-label',playing?'Pause background animation':'Play background animation')
     control.title=control.getAttribute('aria-label')

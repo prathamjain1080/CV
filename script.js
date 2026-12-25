@@ -19,7 +19,6 @@ const projects=[
  [['View code',gh+'/dsaMixer'],['Feature guide',gh+'/dsaMixer/blob/main/docs/showcase.md']]]
 ]
 const icon=['<svg viewBox="0 0 56 50">'+[8,22,36,20,44,30,15,6].map((h,i)=>'<path d="M'+(3+i*7)+' '+(25-h/2)+'v'+h+'"/>').join('')+'</svg>','<svg viewBox="0 0 60 50"><path d="M17 11 3 25l14 14M43 11l14 14-14 14M36 4 24 46"/></svg>','<svg viewBox="0 0 52 52"><path style="stroke-width:11" d="M26 7v38M7 26h38"/></svg>']
-$('#star').innerHTML=Array.from({length:7},(_,i)=>'<path transform="rotate('+i*180/7+' 20 20)" d="M20 0V40"/>').join('')
 let target=0,pos=0,frame,drag,ignore=false
 icon.push('<svg viewBox="0 0 56 50"><path d="M28 9v15M9 37V24h38v13"/><circle cx="28" cy="7" r="5"/><circle cx="9" cy="42" r="5"/><circle cx="47" cy="42" r="5"/></svg>')
 const slides=[null,0,1,3,2]
