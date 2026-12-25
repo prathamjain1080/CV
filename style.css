@@ -68,3 +68,30 @@ figcaption{color:#bbb;font-size:16px;margin-top:12px}
 @media(max-width:385px){.count i,.count #total{display:none}}
 #matrix{mask-image:linear-gradient(transparent,#0007 7%,black 14%,black 86%,#0007 94%,transparent)}
 @media(max-aspect-ratio:1/1){body{--h:min(54svh,73vw)}}
+.welcome{background:#020605;text-align:left;container-type:inline-size}
+.welcome:before{background:linear-gradient(90deg,#01070690,transparent 65%)}
+.intro{position:absolute;left:7%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;transition:opacity .3s}
+.welcome:not(.active) .intro{opacity:0}
+.place{display:flex;align-items:center;gap:.75em;color:#c2d6ce;font:clamp(11px,1.75cqw,19px) monospace;text-transform:uppercase;letter-spacing:.09em}
+.place:before{content:'';width:.6em;height:.6em;background:#64ffb0;border-radius:50%;box-shadow:0 0 12px #41fda6}
+.name{display:block;margin:3.3cqw 0 2.8cqw;font-size:11.4cqw;line-height:.89;font-weight:600;letter-spacing:-.078em}
+.name em,.role b,.opening{color:#68ffb7;font-style:normal;font-weight:inherit}
+.role{font-size:clamp(13px,2.65cqw,34px);letter-spacing:-.035em}
+.role b{padding:0 .12em}
+.more{display:flex;gap:1em;align-items:center;font-size:clamp(13px,2.05cqw,25px);margin-top:4.6cqw;padding:.63em 1.15em;border-radius:2em;border:1px solid #ffffff70;background:#02070670;transition:.25s}
+.more .plus{font-size:.85em;color:#68ffb7}
+.welcome:hover .more{background:#ffffff1c;border-color:#68ffb7}
+@media(max-aspect-ratio:1/1){
+ body{--w:81vw;--gap:3.7vw;--h:min(52svh,84vw)}
+ .welcome img{object-position:73% center}
+ .welcome:before{background:linear-gradient(90deg,#010504cd,transparent 78%),linear-gradient(0deg,#010504b0,transparent 50%)}
+ .role{max-width:44cqw;line-height:1.3;font-size:4.3cqw}
+ .role b{display:none}
+ .name{font-size:13cqw;margin:5cqw 0}
+ .more{margin-top:7cqw}
+ .place{font-size:3cqw}
+}
+@media(max-height:520px) and (orientation:landscape){.place{font-size:9px}.role,.more{font-size:11px}.more{margin-top:2cqw}}
+.welcome img{object-position:center 0}
+.welcome:hover img{scale:1}
+@media(max-aspect-ratio:1/1){.welcome img{object-position:73% center}.role b{display:block;height:0;overflow:hidden}.role{max-width:50cqw}}

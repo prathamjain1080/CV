@@ -22,13 +22,20 @@ const icon=['<svg viewBox="0 0 56 50">'+[8,22,36,20,44,30,15,6].map((h,i)=>'<pat
 $('#star').innerHTML=Array.from({length:7},(_,i)=>'<path transform="rotate('+i*180/7+' 20 20)" d="M20 0V40"/>').join('')
 let target=0,pos=0,frame,drag,ignore=false
 icon.push('<svg viewBox="0 0 56 50"><path d="M28 9v15M9 37V24h38v13"/><circle cx="28" cy="7" r="5"/><circle cx="9" cy="42" r="5"/><circle cx="47" cy="42" r="5"/></svg>')
-const total=projects.length, copies=total*2
+const slides=[null,0,1,3,2]
+const total=slides.length, copies=total*2
 $('#total').textContent=String(total).padStart(2,'0')
 const mod=n=>(n%total+total)%total, reduced=matchMedia('(prefers-reduced-motion:reduce)')
 const cards=Array.from({length:copies},(_,i)=>{
- const b=document.createElement('button'),j=mod(i)
+ const b=document.createElement('button'),j=slides[mod(i)]
+ if(j===null){
+  b.className='card welcome'
+  b.setAttribute('aria-label','About me · Pratham Jain')
+  b.innerHTML='<img src="pratham.webp" fetchpriority="high" alt="" draggable="false"><span class="intro"><span class="place">Gurugram, India</span><span class="name"><span>Pratham</span><br><span>Jain</span><em>.</em></span><span class="role">Backend Engineer <b>×</b> Applied AI</span><span class="more">About me <span class="plus"></span></span></span>'
+ }else{
  b.className='card p'+j
  b.innerHTML='<img alt="" draggable="false" src="'+j+'.webp"><span class="brand">'+icon[j]+projects[j][0]+'</span><span class="view">View project ↗</span>'
+ }
  b.onclick=()=>{if(ignore)return;let n=+b.dataset.n;n===target?detail(mod(n)):go(n)}
  track.append(b);return b
 })
@@ -51,7 +58,7 @@ function paint(){
 }
 function go(n){
  target=n
- $('#current').textContent=projects[mod(n)][0]
+ $('#current').textContent=mod(n)===0?'Explore projects':projects[slides[mod(n)]][0]
  $('#number').textContent='0'+(mod(n)+1)
  cancelAnimationFrame(frame)
  const start=performance.now(),from=pos
@@ -67,7 +74,7 @@ go(0)
 window.onresize=paint
 $('#prev').onclick=()=>go(target-1)
 $('#next').onclick=()=>go(target+1)
-$('#current').onclick=()=>detail(mod(target))
+$('#current').onclick=()=>mod(target)===0?go(target+1):detail(mod(target))
 document.onkeydown=e=>{
  if(chat.open||modal.open)return
  if(['ArrowLeft','ArrowRight'].includes(e.key))go(target+(e.key==='ArrowRight'?1:-1))
@@ -101,15 +108,51 @@ function openPanel(label,title,html){
  if(!modal.open)modal.showModal()
  modal.scrollTop=0;$('#close').focus()
 }
-function detail(i){
+function detail(position){
+ const i=slides[position]
+ if(i===null)return aboutMe()
  let [title,type,stack,intro,more,actions]=projects[i]
- openPanel('0'+(i+1)+' / '+String(total).padStart(2,'0')+' — '+type,title,'<p>'+intro+'</p><p>'+more+'</p><p class="meta">'+stack+'</p>'+links(actions))
+ openPanel('0'+(position+1)+' / '+String(total).padStart(2,'0')+' — '+type,title,'<p>'+intro+'</p><p>'+more+'</p><p class="meta">'+stack+'</p>'+links(actions))
  if(title==='dsaMixer') article.insertAdjacentHTML('beforeend','<figure><img loading="lazy" src="dsamixer-stats.png" alt="dsaMixer statistics with a practice heatmap and breakdown by difficulty"><figcaption>Practice history and review progress in dsaMixer</figcaption></figure>')
  attachChat(topics.findIndex(t=>t.title===title))
 }
 $('#close').onclick=()=>modal.close()
-$('#about').onclick=()=>openPanel('About','Pratham Jain','<p>I’m a backend and AI engineer based in Gurugram, India. I build APIs in Python and Java and design AI workflows that know when to ask a person for help.</p><p>At Bounteous x Accolite, I worked with Salesloft’s support team to automate ticket investigations. Our tooling cut the team’s workload by about half.</p><p class="meta">Senior Software Engineer · Bounteous x Accolite<br>B.Tech. in Computer Science and Engineering · Manipal University Jaipur</p>'+links([['Email me','mailto:'+email],['GitHub',gh],['LinkedIn','https://www.linkedin.com/in/pratham-jain-748227146/']]).replace('</div>','<a href="Pratham_Jain_Resume.pdf" download>Download résumé (PDF)</a></div>'))
+function aboutMe(){
+  openPanel('About me','Hey, I’m Pratham.',`
+  <p class="opening">I like the part of software you only notice when it breaks.</p>
+  <p>What happens if a worker dies halfway through a mock interview? Does the candidate have to start over? I built Interview Ops to remember where they left off. That project won first place in Coding Shuttle’s individual AI hackathon.</p>
+  <p>I’m a backend and AI engineer in Gurugram. At Bounteous x Accolite, I’ve worked on everything from helping healthcare teams move scheduling off paper to building tools that cut Salesloft’s support workload by about half.</p>
+  <p>My side projects usually start with a small annoyance. After solving around 500 coding problems, I was still spending too much time picking the next one. So I wrote dsaMixer to do it for me.</p>
+  <p class="meta">I work mainly in Python and Java. Lately I’ve been exploring how AI agents can recover from mistakes and when they should ask a person for help.</p>
+  `+links([['Email me','mailto:'+email],['GitHub',gh],['LinkedIn','https://www.linkedin.com/in/pratham-jain-748227146/']]))
+  const download=document.createElement('a')
+  download.href='Pratham_Jain_Resume.pdf'
+  download.download=''
+  download.textContent='Download résumé (PDF)'
+  article.querySelector('.links').append(download)
+  attachChat(null)
+  article.querySelector('.ask').onclick=()=>{launch();ask('Who is Pratham?')}
+}
+$('#about').onclick=aboutMe
 $('#index').onclick=()=>{
- openPanel('Index','Selected work',projects.map(([title],i)=>'<button class="row"><img alt="" src="'+i+'.webp">'+title+'<span>↗</span></button>').join(''))
- document.querySelectorAll('.row').forEach((r,i)=>r.onclick=()=>{go(i+total*Math.round((target-i)/total));detail(i)})
+ openPanel('Index','Selected work',slides.slice(1).map(i=>'<button class="row"><img alt="" src="'+i+'.webp">'+projects[i][0]+'<span>↗</span></button>').join(''))
+ document.querySelectorAll('.row').forEach((r,i)=>r.onclick=()=>{const pos=i+1;go(pos+total*Math.round((target-pos)/total));detail(pos)})
+}
+
+// Decode the name once on arrival, keeping a stable accessible label.
+if(!reduced.matches){
+ const fields=cards[0].querySelectorAll('.name span')
+ const names=Array.from(fields,el=>el.textContent)
+ const alphabet='01ABCEFHJKLNPRSTUX'
+ let count=0
+ const decode=setInterval(()=>{
+   count++
+   fields.forEach((field,i)=>{
+     field.textContent=Array.from(names[i],(char,k)=>k+i*4<count-1?char:alphabet[Math.floor(Math.random()*alphabet.length)]).join('')
+   })
+   if(count>=9 || reduced.matches || target!==0 || $('#motion').getAttribute('aria-label')?.startsWith('Play')){
+     clearInterval(decode)
+     fields.forEach((el,i)=>el.textContent=names[i])
+   }
+ },62)
 }
